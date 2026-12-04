@@ -2548,5 +2548,20 @@
     "FileName": "Cruze 2026 NJM.zip",
     "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1638_Cruze_2026_NJM.zip",
     "VideoUrl": null
+  },
+  {
+    "MessageId": 1641,
+    "Name": "⌯ Optima 2015 ⌯",
+    "BrandId": 7,
+    "BrandName": "KIA",
+    "FileInfo": "280.25 MB  •  ZIP",
+    "ImagePath": "https://raw.githubusercontent.com/NJM-2/Launcher-Data/main/images_cars/thumb_1640.jpg",
+    "ImagePaths": [
+      "https://raw.githubusercontent.com/NJM-2/Launcher-Data/main/images_cars/thumb_1640.jpg"
+    ],
+    "VideoMessageId": 0,
+    "FileName": "Optima 2015 NJM.zip",
+    "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1641_Optima_2015_NJM.zip",
+    "VideoUrl": null
   }
 ]
