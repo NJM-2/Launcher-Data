@@ -2578,5 +2578,20 @@
     "FileName": "Altima 2010 NJM.zip",
     "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1644_Altima_2010_NJM.zip",
     "VideoUrl": null
+  },
+  {
+    "MessageId": 1647,
+    "Name": "⌯ Patrol Y61 2005 - 2025 ⌯",
+    "BrandId": 2,
+    "BrandName": "NISSAN",
+    "FileInfo": "632.95 MB  •  ZIP",
+    "ImagePath": "https://raw.githubusercontent.com/NJM-2/Launcher-Data/main/images_cars/thumb_1646.jpg",
+    "ImagePaths": [
+      "https://raw.githubusercontent.com/NJM-2/Launcher-Data/main/images_cars/thumb_1646.jpg"
+    ],
+    "VideoMessageId": 0,
+    "FileName": "Patrol Y61 2005 - 2025 NJM.zip",
+    "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1647_Patrol_Y61_2005_-_2025_NJM.zip",
+    "VideoUrl": null
   }
 ]
