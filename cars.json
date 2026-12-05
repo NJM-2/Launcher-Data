@@ -2563,5 +2563,20 @@
     "FileName": "Optima 2015 NJM.zip",
     "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1641_Optima_2015_NJM.zip",
     "VideoUrl": null
+  },
+  {
+    "MessageId": 1644,
+    "Name": "⌯ Altima 2010 ⌯",
+    "BrandId": 2,
+    "BrandName": "NISSAN",
+    "FileInfo": "220.35 MB  •  ZIP",
+    "ImagePath": "https://raw.githubusercontent.com/NJM-2/Launcher-Data/main/images_cars/thumb_1643.jpg",
+    "ImagePaths": [
+      "https://raw.githubusercontent.com/NJM-2/Launcher-Data/main/images_cars/thumb_1643.jpg"
+    ],
+    "VideoMessageId": 0,
+    "FileName": "Altima 2010 NJM.zip",
+    "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1644_Altima_2010_NJM.zip",
+    "VideoUrl": null
   }
 ]
