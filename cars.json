@@ -2593,5 +2593,20 @@
     "FileName": "Patrol Y61 2005 - 2025 NJM.zip",
     "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1647_Patrol_Y61_2005_-_2025_NJM.zip",
     "VideoUrl": null
+  },
+  {
+    "MessageId": 1650,
+    "Name": "⌯ DDson 2014 - 2016 ⌯",
+    "BrandId": 2,
+    "BrandName": "NISSAN",
+    "FileInfo": "240.33 MB  •  ZIP",
+    "ImagePath": "https://raw.githubusercontent.com/NJM-2/Launcher-Data/main/images_cars/thumb_1649.jpg",
+    "ImagePaths": [
+      "https://raw.githubusercontent.com/NJM-2/Launcher-Data/main/images_cars/thumb_1649.jpg"
+    ],
+    "VideoMessageId": 0,
+    "FileName": "DDson 2014 - 2016 NJM.zip",
+    "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1650_DDson_2014_-_2016_NJM.zip",
+    "VideoUrl": null
   }
 ]
