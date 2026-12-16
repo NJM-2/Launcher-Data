@@ -24,6 +24,20 @@ namespace NJMScraper
         // After publishing the mandatory update and deleting old root BeamNG files on GitHub, set this to false.
         private const bool MIRROR_BEAMNG_TO_ROOT_FOR_V1 = true;
 
+        // Automatically migrate legacy '/releases/download/mods-storage/' URLs into per-category Releases (GitHub-to-GitHub, zero Telegram).
+        private const bool MIGRATE_LEGACY_RELEASE_ASSETS = true;
+
+        // GitHub Releases hard limit per release is 1000 uploaded assets.
+        private const int MAX_ASSETS_PER_RELEASE = 1000;
+
+        class ReleaseSlot
+        {
+            public string Tag { get; set; }
+            public string UploadUrl { get; set; }
+            public int AssetCount { get; set; }
+            public int PartNumber { get; set; }
+        }
+
         private static string Config(string what)
         {
             if (what == "api_id") return API_ID.ToString();
@@ -36,6 +50,8 @@ namespace NJMScraper
             public int TopicId { get; set; }
             public string FileName { get; set; }
             public string ImageFolder { get; set; }
+            public string ReleaseTagBase { get; set; }
+            public string ReleaseTitleBase { get; set; }
             public bool IsTutorialTopic { get; set; }
             public bool IsSportCarsTopic { get; set; }
             public bool IsSetupsTopic { get; set; }
@@ -81,15 +97,15 @@ namespace NJMScraper
                     AssetPrefix = "",
                     Categories = new List<CategoryInfo>
                     {
-                        new CategoryInfo { TopicId = 11, FileName = "cars.json", ImageFolder = "images_cars" },
-                        new CategoryInfo { TopicId = 12, FileName = "maps.json", ImageFolder = "images_maps" },
-                        new CategoryInfo { TopicId = 13, FileName = "mods.json", ImageFolder = "images_mods" },
-                        new CategoryInfo { TopicId = 14, FileName = "tires.json", ImageFolder = "images_tires" },
-                        new CategoryInfo { TopicId = 18, FileName = "graphics.json", ImageFolder = "images_graphics" },
-                        new CategoryInfo { TopicId = 19, FileName = "tutorials.json", ImageFolder = "images_tutorials", IsTutorialTopic = true },
-                        new CategoryInfo { TopicId = 16, FileName = "plates.json", ImageFolder = "images_plates" },
-                        new CategoryInfo { TopicId = 1108, FileName = "sport_cars.json", ImageFolder = "images_sport_cars", IsSportCarsTopic = true },
-                        new CategoryInfo { TopicId = 1123, FileName = "trucks.json", ImageFolder = "images_trucks" }
+                        new CategoryInfo { TopicId = 11, FileName = "cars.json", ImageFolder = "images_cars", ReleaseTagBase = "beamng-cars", ReleaseTitleBase = "🟠 BeamNG.drive — Normal Cars" },
+                        new CategoryInfo { TopicId = 1108, FileName = "sport_cars.json", ImageFolder = "images_sport_cars", ReleaseTagBase = "beamng-sport-cars", ReleaseTitleBase = "🟠 BeamNG.drive — Sport & Drag", IsSportCarsTopic = true },
+                        new CategoryInfo { TopicId = 1123, FileName = "trucks.json", ImageFolder = "images_trucks", ReleaseTagBase = "beamng-trucks", ReleaseTitleBase = "🟠 BeamNG.drive — Trucks" },
+                        new CategoryInfo { TopicId = 12, FileName = "maps.json", ImageFolder = "images_maps", ReleaseTagBase = "beamng-maps", ReleaseTitleBase = "🟠 BeamNG.drive — Maps" },
+                        new CategoryInfo { TopicId = 13, FileName = "mods.json", ImageFolder = "images_mods", ReleaseTagBase = "beamng-mods", ReleaseTitleBase = "🟠 BeamNG.drive — Mods" },
+                        new CategoryInfo { TopicId = 14, FileName = "tires.json", ImageFolder = "images_tires", ReleaseTagBase = "beamng-tires", ReleaseTitleBase = "🟠 BeamNG.drive — Tires & Wheels" },
+                        new CategoryInfo { TopicId = 16, FileName = "plates.json", ImageFolder = "images_plates", ReleaseTagBase = "beamng-plates", ReleaseTitleBase = "🟠 BeamNG.drive — Plates" },
+                        new CategoryInfo { TopicId = 18, FileName = "graphics.json", ImageFolder = "images_graphics", ReleaseTagBase = "beamng-graphics", ReleaseTitleBase = "🟠 BeamNG.drive — Graphics" },
+                        new CategoryInfo { TopicId = 19, FileName = "tutorials.json", ImageFolder = "images_tutorials", ReleaseTagBase = "beamng-tutorials", ReleaseTitleBase = "🟠 BeamNG.drive — Tutorials", IsTutorialTopic = true }
                     }
                 },
                 new ChannelJob
@@ -99,18 +115,18 @@ namespace NJMScraper
                     OutputSubFolder = "Games/Assetto Corsa",
                     LegacyRootMirror = false,
                     ReleaseTag = "mods-storage-ac",
-                    ReleaseTitle = "Assetto Corsa Mods Storage",
+                    ReleaseTitle = "Assetto Corsa Storage",
                     AssetPrefix = "ac_",
                     Categories = new List<CategoryInfo>
                     {
-                        new CategoryInfo { TopicId = 2, FileName = "cars.json", ImageFolder = "images_cars" },
-                        new CategoryInfo { TopicId = 3, FileName = "sport_cars.json", ImageFolder = "images_sport_cars", IsSportCarsTopic = true },
-                        new CategoryInfo { TopicId = 7, FileName = "trucks.json", ImageFolder = "images_trucks" },
-                        new CategoryInfo { TopicId = 4, FileName = "maps.json", ImageFolder = "images_maps" },
-                        new CategoryInfo { TopicId = 5, FileName = "mods.json", ImageFolder = "images_mods" },
-                        new CategoryInfo { TopicId = 6, FileName = "setups.json", ImageFolder = "images_setups", IsSetupsTopic = true },
-                        new CategoryInfo { TopicId = 8, FileName = "tutorials.json", ImageFolder = "images_tutorials", IsTutorialTopic = true },
-                        new CategoryInfo { TopicId = 9, FileName = "graphics.json", ImageFolder = "images_graphics" }
+                        new CategoryInfo { TopicId = 2, FileName = "cars.json", ImageFolder = "images_cars", ReleaseTagBase = "ac-cars", ReleaseTitleBase = "🔴 Assetto Corsa — Normal Cars" },
+                        new CategoryInfo { TopicId = 3, FileName = "sport_cars.json", ImageFolder = "images_sport_cars", ReleaseTagBase = "ac-sport-cars", ReleaseTitleBase = "🔴 Assetto Corsa — Sport & Drag", IsSportCarsTopic = true },
+                        new CategoryInfo { TopicId = 7, FileName = "trucks.json", ImageFolder = "images_trucks", ReleaseTagBase = "ac-trucks", ReleaseTitleBase = "🔴 Assetto Corsa — Trucks" },
+                        new CategoryInfo { TopicId = 4, FileName = "maps.json", ImageFolder = "images_maps", ReleaseTagBase = "ac-maps", ReleaseTitleBase = "🔴 Assetto Corsa — Maps" },
+                        new CategoryInfo { TopicId = 5, FileName = "mods.json", ImageFolder = "images_mods", ReleaseTagBase = "ac-mods", ReleaseTitleBase = "🔴 Assetto Corsa — Mods" },
+                        new CategoryInfo { TopicId = 6, FileName = "setups.json", ImageFolder = "images_setups", ReleaseTagBase = "ac-setups", ReleaseTitleBase = "🔴 Assetto Corsa — Setups", IsSetupsTopic = true },
+                        new CategoryInfo { TopicId = 9, FileName = "graphics.json", ImageFolder = "images_graphics", ReleaseTagBase = "ac-graphics", ReleaseTitleBase = "🔴 Assetto Corsa — Graphics" },
+                        new CategoryInfo { TopicId = 8, FileName = "tutorials.json", ImageFolder = "images_tutorials", ReleaseTagBase = "ac-tutorials", ReleaseTitleBase = "🔴 Assetto Corsa — Tutorials", IsTutorialTopic = true }
                     }
                 }
             };
@@ -790,9 +806,9 @@ namespace NJMScraper
             }
 
             // ==========================================
-            // GITHUB RELEASES AUTO-UPLOAD
+            // GITHUB RELEASES AUTO-UPLOAD (PER-CATEGORY + 1000-ASSET AUTO-OVERFLOW)
             // ==========================================
-            Console.WriteLine($"[~] Checking for {job.GameTitle} items missing GitHub Download URLs...");
+            Console.WriteLine($"[~] Checking {job.GameTitle} items for GitHub Releases upload / category migration...");
 
             if (string.IsNullOrEmpty(githubToken))
             {
@@ -806,196 +822,359 @@ namespace NJMScraper
             httpClient.DefaultRequestHeaders.Add("Authorization", $"Bearer {githubToken}");
             httpClient.DefaultRequestHeaders.Add("Accept", "application/vnd.github.v3+json");
 
-            string releaseUploadUrl = "";
-            var releaseResponse = await httpClient.GetAsync($"https://api.github.com/repos/NJM-2/Launcher-Data/releases/tags/{job.ReleaseTag}");
-            if (releaseResponse.IsSuccessStatusCode)
-            {
-                var json = await releaseResponse.Content.ReadAsStringAsync();
-                using var doc = JsonDocument.Parse(json);
-                releaseUploadUrl = doc.RootElement.GetProperty("upload_url").GetString().Split('{')[0];
-                Console.WriteLine($"[+] Found existing GitHub Release '{job.ReleaseTag}'.");
-            }
-            else
-            {
-                Console.WriteLine($"[~] Creating new GitHub Release '{job.ReleaseTag}'...");
-                var createPayload = new { tag_name = job.ReleaseTag, name = job.ReleaseTitle, body = $"Automated storage for {job.GameTitle} launcher mods and videos." };
-                var createResponse = await httpClient.PostAsync("https://api.github.com/repos/NJM-2/Launcher-Data/releases", new StringContent(JsonSerializer.Serialize(createPayload), Encoding.UTF8, "application/json"));
-                if (createResponse.IsSuccessStatusCode)
-                {
-                    var json = await createResponse.Content.ReadAsStringAsync();
-                    using var doc = JsonDocument.Parse(json);
-                    releaseUploadUrl = doc.RootElement.GetProperty("upload_url").GetString().Split('{')[0];
-                    Console.WriteLine($"[+] Created new GitHub Release '{job.ReleaseTag}' successfully.");
-                }
-                else
-                {
-                    Console.WriteLine($"[!] Failed to create GitHub Release '{job.ReleaseTag}': " + await createResponse.Content.ReadAsStringAsync());
-                }
-            }
+            // Plain HttpClient without Authorization header for public GitHub Release redirects (S3/Azure)
+            using var downloadHttpClient = new HttpClient();
+            downloadHttpClient.Timeout = System.Threading.Timeout.InfiniteTimeSpan;
+            downloadHttpClient.DefaultRequestHeaders.Add("User-Agent", "NJMScraper");
 
-            if (string.IsNullOrEmpty(releaseUploadUrl)) return;
+            var slotCache = new Dictionary<string, ReleaseSlot>(StringComparer.OrdinalIgnoreCase);
 
-            bool anyUploads = false;
             foreach (var cat in job.Categories)
             {
+                bool catChanged = false;
                 foreach (var item in cat.Items)
                 {
-                    if (string.IsNullOrEmpty(item.DownloadUrl))
+                    bool isLegacyDownload = MIGRATE_LEGACY_RELEASE_ASSETS && IsLegacyReleaseUrl(item.DownloadUrl);
+                    if (string.IsNullOrEmpty(item.DownloadUrl) || isLegacyDownload)
                     {
                         int targetMsgId = item.MessageId;
-
                         if (cat.IsTutorialTopic && item.VideoMessageId > 0)
                         {
                             targetMsgId = item.VideoMessageId;
                         }
 
-                        if (targetMsgId <= 0) continue;
+                        if (targetMsgId <= 0 && !isLegacyDownload) continue;
 
-                        Console.WriteLine($"[~] Process Item '{item.Name}' (MsgId: {targetMsgId})...");
+                        string ext = cat.IsTutorialTopic
+                            ? ".mp4"
+                            : (!string.IsNullOrWhiteSpace(item.FileName) && !string.IsNullOrEmpty(Path.GetExtension(item.FileName))
+                                ? Path.GetExtension(item.FileName)
+                                : ".zip");
 
-                        var msgs = await client.Channels_GetMessages(actualChannel, new[] { new InputMessageID { id = targetMsgId } });
-                        var msg = msgs.Messages.OfType<Message>().FirstOrDefault();
+                        string safeName = string.IsNullOrWhiteSpace(item.FileName) ? $"mod{ext}" : item.FileName;
+                        string assetName = isLegacyDownload
+                            ? ExtractAssetNameFromUrl(item.DownloadUrl, $"{job.AssetPrefix}{targetMsgId}_{safeName.Replace(" ", "_")}")
+                            : $"{job.AssetPrefix}{targetMsgId}_{safeName.Replace(" ", "_")}";
 
-                        if (msg?.media is MessageMediaDocument docMedia && docMedia.document is Document doc)
+                        string tempFile = Path.Combine(Path.GetTempPath(), $"njm_dl_{Guid.NewGuid():N}{ext}");
+                        try
                         {
-                            string ext = cat.IsTutorialTopic
-                                ? ".mp4"
-                                : (!string.IsNullOrWhiteSpace(item.FileName) && !string.IsNullOrEmpty(Path.GetExtension(item.FileName))
-                                    ? Path.GetExtension(item.FileName)
-                                    : ".zip");
+                            bool downloaded = false;
 
-                            string tempFile = Path.Combine(Path.GetTempPath(), $"{job.AssetPrefix}{targetMsgId}{ext}");
+                            if (isLegacyDownload)
+                            {
+                                Console.WriteLine($"[~] Migrating '{item.Name}' to '{cat.ReleaseTitleBase}' (GitHub -> GitHub)...");
+                                downloaded = await TryDownloadUrlToFileAsync(downloadHttpClient, item.DownloadUrl, tempFile);
+                            }
 
-                            Console.WriteLine($"    -> Downloading from Telegram...");
+                            if (!downloaded && targetMsgId > 0)
+                            {
+                                Console.WriteLine($"[~] Process Item '{item.Name}' (MsgId: {targetMsgId}) from Telegram...");
+                                var msgs = await client.Channels_GetMessages(actualChannel, new[] { new InputMessageID { id = targetMsgId } });
+                                var msg = msgs.Messages.OfType<Message>().FirstOrDefault();
+                                if (msg?.media is MessageMediaDocument docMedia && docMedia.document is Document doc)
+                                {
+                                    using var fs = File.Create(tempFile);
+                                    await client.DownloadFileAsync(doc, fs);
+                                    downloaded = true;
+                                }
+                            }
+
+                            if (downloaded && File.Exists(tempFile) && new FileInfo(tempFile).Length > 0)
+                            {
+                                string contentType = cat.IsTutorialTopic ? "video/mp4" : "application/octet-stream";
+                                string uploadedUrl = await UploadAssetWithOverflowAsync(httpClient, job, cat, slotCache, tempFile, assetName, contentType);
+                                if (!string.IsNullOrEmpty(uploadedUrl))
+                                {
+                                    item.DownloadUrl = uploadedUrl;
+                                    if (cat.IsTutorialTopic && item.VideoMessageId > 0)
+                                    {
+                                        item.VideoUrl = uploadedUrl;
+                                    }
+                                    catChanged = true;
+                                }
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine($"    -> Error processing '{item.Name}': {ex.Message}");
+                        }
+                        finally
+                        {
+                            try { if (File.Exists(tempFile)) File.Delete(tempFile); } catch { }
+                        }
+                    }
+
+                    // Auto-upload or migrate preview / tutorial videos to category Release (VideoUrl)
+                    bool isLegacyVideo = MIGRATE_LEGACY_RELEASE_ASSETS && IsLegacyReleaseUrl(item.VideoUrl);
+                    if ((item.VideoMessageId > 0 && string.IsNullOrEmpty(item.VideoUrl)) || isLegacyVideo)
+                    {
+                        if (cat.IsTutorialTopic && !string.IsNullOrEmpty(item.DownloadUrl) && !IsLegacyReleaseUrl(item.DownloadUrl))
+                        {
+                            if (item.VideoUrl != item.DownloadUrl)
+                            {
+                                item.VideoUrl = item.DownloadUrl;
+                                catChanged = true;
+                            }
+                        }
+                        else
+                        {
+                            string videoAssetName = isLegacyVideo
+                                ? ExtractAssetNameFromUrl(item.VideoUrl, $"{job.AssetPrefix}video_{item.VideoMessageId}.mp4")
+                                : $"{job.AssetPrefix}video_{item.VideoMessageId}.mp4";
+
+                            string tempVidFile = Path.Combine(Path.GetTempPath(), $"njm_vid_{Guid.NewGuid():N}.mp4");
                             try
                             {
-                                using (var fs = File.Create(tempFile))
+                                bool downloaded = false;
+
+                                if (isLegacyVideo)
                                 {
-                                    await client.DownloadFileAsync(doc, fs);
+                                    Console.WriteLine($"[~] Migrating Video for '{item.Name}' to '{cat.ReleaseTitleBase}' (GitHub -> GitHub)...");
+                                    downloaded = await TryDownloadUrlToFileAsync(downloadHttpClient, item.VideoUrl, tempVidFile);
                                 }
 
-                                Console.WriteLine($"    -> Uploading to GitHub Releases ({job.ReleaseTag})...");
-                                string safeName = string.IsNullOrWhiteSpace(item.FileName) ? $"mod{ext}" : item.FileName;
-                                string assetName = $"{job.AssetPrefix}{targetMsgId}_{safeName.Replace(" ", "_")}";
-
-                                string uploadUrl = $"{releaseUploadUrl}?name={Uri.EscapeDataString(assetName)}";
-
-                                using var fileStream = File.OpenRead(tempFile);
-                                var content = new StreamContent(fileStream);
-                                content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/octet-stream");
-
-                                var uploadResponse = await httpClient.PostAsync(uploadUrl, content);
-                                if (uploadResponse.IsSuccessStatusCode)
+                                if (!downloaded && item.VideoMessageId > 0)
                                 {
-                                    var json = await uploadResponse.Content.ReadAsStringAsync();
-                                    using var jsonDoc = JsonDocument.Parse(json);
-                                    item.DownloadUrl = jsonDoc.RootElement.GetProperty("browser_download_url").GetString();
-                                    Console.WriteLine($"    -> Success! URL: {item.DownloadUrl}");
-                                    anyUploads = true;
-                                }
-                                else
-                                {
-                                    string err = await uploadResponse.Content.ReadAsStringAsync();
-                                    if (err.Contains("already_exists"))
+                                    Console.WriteLine($"[~] Process Video for '{item.Name}' (VideoMsgId: {item.VideoMessageId}) from Telegram...");
+                                    var vMsgs = await client.Channels_GetMessages(actualChannel, new[] { new InputMessageID { id = item.VideoMessageId } });
+                                    var vMsg = vMsgs.Messages.OfType<Message>().FirstOrDefault();
+                                    if (vMsg?.media is MessageMediaDocument vDocMedia && vDocMedia.document is Document vDoc)
                                     {
-                                        Console.WriteLine($"    -> Asset already exists! Recovering existing URL...");
-                                        item.DownloadUrl = $"https://github.com/NJM-2/Launcher-Data/releases/download/{job.ReleaseTag}/{Uri.EscapeDataString(assetName)}";
-                                        Console.WriteLine($"    -> Recovered URL: {item.DownloadUrl}");
-                                        anyUploads = true;
+                                        using var fs = File.Create(tempVidFile);
+                                        await client.DownloadFileAsync(vDoc, fs);
+                                        downloaded = true;
                                     }
-                                    else
+                                }
+
+                                if (downloaded && File.Exists(tempVidFile) && new FileInfo(tempVidFile).Length > 0)
+                                {
+                                    string uploadedVidUrl = await UploadAssetWithOverflowAsync(httpClient, job, cat, slotCache, tempVidFile, videoAssetName, "video/mp4");
+                                    if (!string.IsNullOrEmpty(uploadedVidUrl))
                                     {
-                                        Console.WriteLine($"    -> Upload failed: {err}");
+                                        item.VideoUrl = uploadedVidUrl;
+                                        catChanged = true;
                                     }
                                 }
                             }
                             catch (Exception ex)
                             {
-                                Console.WriteLine($"    -> Error: {ex.Message}");
+                                Console.WriteLine($"    -> Video Error for '{item.Name}': {ex.Message}");
                             }
                             finally
                             {
-                                if (File.Exists(tempFile)) File.Delete(tempFile);
-                            }
-                        }
-                    }
-
-                    // Auto-upload preview / tutorial videos to GitHub Releases (VideoUrl)
-                    if (item.VideoMessageId > 0 && string.IsNullOrEmpty(item.VideoUrl))
-                    {
-                        if (cat.IsTutorialTopic && !string.IsNullOrEmpty(item.DownloadUrl))
-                        {
-                            item.VideoUrl = item.DownloadUrl;
-                            anyUploads = true;
-                        }
-                        else
-                        {
-                            Console.WriteLine($"[~] Process Video for '{item.Name}' (VideoMsgId: {item.VideoMessageId})...");
-                            var vMsgs = await client.Channels_GetMessages(actualChannel, new[] { new InputMessageID { id = item.VideoMessageId } });
-                            var vMsg = vMsgs.Messages.OfType<Message>().FirstOrDefault();
-
-                            if (vMsg?.media is MessageMediaDocument vDocMedia && vDocMedia.document is Document vDoc)
-                            {
-                                string tempVidFile = Path.Combine(Path.GetTempPath(), $"{job.AssetPrefix}video_{item.VideoMessageId}.mp4");
-                                Console.WriteLine("    -> Downloading video from Telegram...");
-                                try
-                                {
-                                    using (var fs = File.Create(tempVidFile))
-                                    {
-                                        await client.DownloadFileAsync(vDoc, fs);
-                                    }
-
-                                    Console.WriteLine($"    -> Uploading video to GitHub Releases ({job.ReleaseTag})...");
-                                    string videoAssetName = $"{job.AssetPrefix}video_{item.VideoMessageId}.mp4";
-                                    string videoUploadUrl = $"{releaseUploadUrl}?name={Uri.EscapeDataString(videoAssetName)}";
-
-                                    using var vidStream = File.OpenRead(tempVidFile);
-                                    var vidContent = new StreamContent(vidStream);
-                                    vidContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("video/mp4");
-
-                                    var vidResp = await httpClient.PostAsync(videoUploadUrl, vidContent);
-                                    if (vidResp.IsSuccessStatusCode)
-                                    {
-                                        var vJson = await vidResp.Content.ReadAsStringAsync();
-                                        using var vJsonDoc = JsonDocument.Parse(vJson);
-                                        item.VideoUrl = vJsonDoc.RootElement.GetProperty("browser_download_url").GetString();
-                                        Console.WriteLine($"    -> Video Success! URL: {item.VideoUrl}");
-                                        anyUploads = true;
-                                    }
-                                    else
-                                    {
-                                        string err = await vidResp.Content.ReadAsStringAsync();
-                                        if (err.Contains("already_exists"))
-                                        {
-                                            Console.WriteLine("    -> Video asset already exists! Recovering existing URL...");
-                                            item.VideoUrl = $"https://github.com/NJM-2/Launcher-Data/releases/download/{job.ReleaseTag}/{Uri.EscapeDataString(videoAssetName)}";
-                                            Console.WriteLine($"    -> Recovered Video URL: {item.VideoUrl}");
-                                            anyUploads = true;
-                                        }
-                                        else
-                                        {
-                                            Console.WriteLine($"    -> Video upload failed: {err}");
-                                        }
-                                    }
-                                }
-                                catch (Exception ex)
-                                {
-                                    Console.WriteLine($"    -> Video Error: {ex.Message}");
-                                }
-                                finally
-                                {
-                                    if (File.Exists(tempVidFile)) File.Delete(tempVidFile);
-                                }
+                                try { if (File.Exists(tempVidFile)) File.Delete(tempVidFile); } catch { }
                             }
                         }
                     }
                 }
+
+                if (catChanged)
+                {
+                    SaveAllCategories(job);
+                    Console.WriteLine($"[+] Saved updated URLs for {job.GameTitle} / {cat.FileName}.");
+                }
+            }
+        }
+
+        private static bool IsLegacyReleaseUrl(string url)
+        {
+            return !string.IsNullOrWhiteSpace(url)
+                && url.Contains("/releases/download/mods-storage/", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static string ExtractAssetNameFromUrl(string url, string fallbackName)
+        {
+            try
+            {
+                var uri = new Uri(url);
+                string lastSeg = uri.Segments.LastOrDefault()?.Trim('/');
+                if (!string.IsNullOrWhiteSpace(lastSeg))
+                {
+                    return Uri.UnescapeDataString(lastSeg);
+                }
+            }
+            catch { }
+            return fallbackName;
+        }
+
+        private static async Task<bool> TryDownloadUrlToFileAsync(HttpClient downloadClient, string url, string destPath)
+        {
+            try
+            {
+                using var resp = await downloadClient.GetAsync(url, HttpCompletionOption.ResponseHeadersRead);
+                if (!resp.IsSuccessStatusCode)
+                {
+                    Console.WriteLine($"    -> Legacy URL returned HTTP {(int)resp.StatusCode}, falling back to Telegram...");
+                    return false;
+                }
+                await using var netStream = await resp.Content.ReadAsStreamAsync();
+                await using var fs = File.Create(destPath);
+                await netStream.CopyToAsync(fs);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"    -> Legacy download error ({ex.Message}), falling back to Telegram...");
+                return false;
+            }
+        }
+
+        private static string GetCategoryReleaseTag(CategoryInfo cat, int partNumber)
+        {
+            return partNumber <= 1 ? cat.ReleaseTagBase : $"{cat.ReleaseTagBase}-part{partNumber}";
+        }
+
+        private static string GetCategoryReleaseTitle(CategoryInfo cat, int partNumber)
+        {
+            return partNumber <= 1 ? cat.ReleaseTitleBase : $"{cat.ReleaseTitleBase} (Part {partNumber})";
+        }
+
+        private static async Task<int> CountReleaseAssetsAsync(HttpClient httpClient, long releaseId)
+        {
+            int total = 0;
+            for (int page = 1; page <= 12; page++)
+            {
+                var resp = await httpClient.GetAsync($"https://api.github.com/repos/NJM-2/Launcher-Data/releases/{releaseId}/assets?per_page=100&page={page}");
+                if (!resp.IsSuccessStatusCode) break;
+                var json = await resp.Content.ReadAsStringAsync();
+                using var doc = JsonDocument.Parse(json);
+                int count = doc.RootElement.GetArrayLength();
+                total += count;
+                if (count < 100) break;
+            }
+            return total;
+        }
+
+        private static async Task<ReleaseSlot> GetOrCreateWritableReleaseSlotAsync(
+            HttpClient httpClient,
+            ChannelJob job,
+            CategoryInfo cat,
+            Dictionary<string, ReleaseSlot> slotCache,
+            int minPart = 1)
+        {
+            string cacheKey = cat.ReleaseTagBase;
+            if (slotCache.TryGetValue(cacheKey, out var cached)
+                && cached.PartNumber >= minPart
+                && cached.AssetCount < MAX_ASSETS_PER_RELEASE)
+            {
+                return cached;
             }
 
-            if (anyUploads)
+            for (int part = Math.Max(1, minPart); part <= 50; part++)
             {
-                SaveAllCategories(job);
+                string tag = GetCategoryReleaseTag(cat, part);
+                string title = GetCategoryReleaseTitle(cat, part);
+
+                var resp = await httpClient.GetAsync($"https://api.github.com/repos/NJM-2/Launcher-Data/releases/tags/{tag}");
+                if (resp.IsSuccessStatusCode)
+                {
+                    var json = await resp.Content.ReadAsStringAsync();
+                    using var doc = JsonDocument.Parse(json);
+                    long relId = doc.RootElement.GetProperty("id").GetInt64();
+                    string uploadUrl = doc.RootElement.GetProperty("upload_url").GetString().Split('{')[0];
+                    int assetCount = await CountReleaseAssetsAsync(httpClient, relId);
+
+                    if (assetCount < MAX_ASSETS_PER_RELEASE)
+                    {
+                        var slot = new ReleaseSlot { Tag = tag, UploadUrl = uploadUrl, AssetCount = assetCount, PartNumber = part };
+                        slotCache[cacheKey] = slot;
+                        Console.WriteLine($"[+] Using Release '{title}' (tag: {tag}, assets: {assetCount}/{MAX_ASSETS_PER_RELEASE}).");
+                        return slot;
+                    }
+
+                    Console.WriteLine($"[~] Release '{title}' is full ({assetCount}/{MAX_ASSETS_PER_RELEASE}). Checking Part {part + 1}...");
+                    continue;
+                }
+
+                Console.WriteLine($"[~] Creating Release '{title}' (tag: {tag})...");
+                var createPayload = new
+                {
+                    tag_name = tag,
+                    name = title,
+                    body = $"Automated storage for {job.GameTitle} — {cat.ReleaseTitleBase} (Part {part})."
+                };
+                var createResp = await httpClient.PostAsync(
+                    "https://api.github.com/repos/NJM-2/Launcher-Data/releases",
+                    new StringContent(JsonSerializer.Serialize(createPayload), Encoding.UTF8, "application/json"));
+
+                if (createResp.IsSuccessStatusCode)
+                {
+                    var json = await createResp.Content.ReadAsStringAsync();
+                    using var doc = JsonDocument.Parse(json);
+                    string uploadUrl = doc.RootElement.GetProperty("upload_url").GetString().Split('{')[0];
+                    var slot = new ReleaseSlot { Tag = tag, UploadUrl = uploadUrl, AssetCount = 0, PartNumber = part };
+                    slotCache[cacheKey] = slot;
+                    Console.WriteLine($"[+] Created Release '{title}' successfully.");
+                    return slot;
+                }
+                else
+                {
+                    Console.WriteLine($"[!] Failed to create Release '{tag}': " + await createResp.Content.ReadAsStringAsync());
+                    return null;
+                }
             }
+
+            return null;
+        }
+
+        private static async Task<string> UploadAssetWithOverflowAsync(
+            HttpClient httpClient,
+            ChannelJob job,
+            CategoryInfo cat,
+            Dictionary<string, ReleaseSlot> slotCache,
+            string localFilePath,
+            string assetName,
+            string contentType)
+        {
+            int minPart = 1;
+            for (int attempt = 0; attempt < 3; attempt++)
+            {
+                var slot = await GetOrCreateWritableReleaseSlotAsync(httpClient, job, cat, slotCache, minPart);
+                if (slot == null) return null;
+
+                string uploadUrl = $"{slot.UploadUrl}?name={Uri.EscapeDataString(assetName)}";
+                Console.WriteLine($"    -> Uploading '{assetName}' to '{slot.Tag}' ({slot.AssetCount + 1}/{MAX_ASSETS_PER_RELEASE})...");
+
+                using var fileStream = File.OpenRead(localFilePath);
+                using var content = new StreamContent(fileStream);
+                content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(contentType);
+
+                var uploadResponse = await httpClient.PostAsync(uploadUrl, content);
+                if (uploadResponse.IsSuccessStatusCode)
+                {
+                    var json = await uploadResponse.Content.ReadAsStringAsync();
+                    using var jsonDoc = JsonDocument.Parse(json);
+                    string finalUrl = jsonDoc.RootElement.GetProperty("browser_download_url").GetString();
+                    slot.AssetCount++;
+                    Console.WriteLine($"    -> Success! URL: {finalUrl}");
+                    return finalUrl;
+                }
+
+                string err = await uploadResponse.Content.ReadAsStringAsync();
+                if (err.Contains("already_exists", StringComparison.OrdinalIgnoreCase))
+                {
+                    string recovered = $"https://github.com/NJM-2/Launcher-Data/releases/download/{slot.Tag}/{Uri.EscapeDataString(assetName)}";
+                    Console.WriteLine($"    -> Asset already exists in '{slot.Tag}'! Recovered URL: {recovered}");
+                    return recovered;
+                }
+
+                if ((int)uploadResponse.StatusCode == 422 &&
+                    (err.Contains("1000", StringComparison.OrdinalIgnoreCase)
+                     || err.Contains("limit", StringComparison.OrdinalIgnoreCase)
+                     || err.Contains("too many", StringComparison.OrdinalIgnoreCase)))
+                {
+                    Console.WriteLine($"    -> Release '{slot.Tag}' reached GitHub 1000-asset limit! Advancing to Part {slot.PartNumber + 1}...");
+                    slot.AssetCount = MAX_ASSETS_PER_RELEASE;
+                    minPart = slot.PartNumber + 1;
+                    continue;
+                }
+
+                Console.WriteLine($"    -> Upload failed ({(int)uploadResponse.StatusCode}): {err}");
+                return null;
+            }
+
+            return null;
         }
 
         private static void SaveAllCategories(ChannelJob job)
