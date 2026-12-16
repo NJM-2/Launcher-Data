@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "MessageId": 21,
+    "Name": "⌯ Sierra 2018 ⌯",
+    "BrandId": 4,
+    "BrandName": "GMC",
+    "FileInfo": "207.49 MB  •  ZIP",
+    "ImagePath": "https://raw.githubusercontent.com/NJM-2/Launcher-Data/main/Games/Assetto%20Corsa/images_cars/thumb_20.jpg",
+    "ImagePaths": [
+      "https://raw.githubusercontent.com/NJM-2/Launcher-Data/main/Games/Assetto%20Corsa/images_cars/thumb_20.jpg"
+    ],
+    "VideoMessageId": 0,
+    "FileName": "Sierra 2018 NJM.zip",
+    "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/ac-cars/ac_21_Sierra_2018_NJM.zip",
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
+  }
+]
