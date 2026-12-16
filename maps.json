@@ -12,7 +12,9 @@
     "VideoMessageId": 0,
     "FileName": "ماب خريص النظيم NJM.rar",
     "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/955_._._._NJM.rar",
-    "VideoUrl": null
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
   },
   {
     "MessageId": 1025,
@@ -30,7 +32,9 @@
     "VideoMessageId": 0,
     "FileName": "QE1_V1 NJM.zip",
     "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1025_QE1_V1_NJM.zip",
-    "VideoUrl": null
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
   },
   {
     "MessageId": 1028,
@@ -45,7 +49,9 @@
     "VideoMessageId": 0,
     "FileName": "ماب ( إنجلترا ) NJM.zip",
     "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1028_._._._._NJM.zip",
-    "VideoUrl": null
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
   },
   {
     "MessageId": 1043,
@@ -63,7 +69,9 @@
     "VideoMessageId": 0,
     "FileName": "sonic_2025_v1 NJM.zip",
     "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1043_sonic_2025_v1_NJM.zip",
-    "VideoUrl": null
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
   },
   {
     "MessageId": 1057,
@@ -81,7 +89,9 @@
     "VideoMessageId": 0,
     "FileName": "ماب التطعيس NJM.zip",
     "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1057_._._NJM.zip",
-    "VideoUrl": null
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
   },
   {
     "MessageId": 1079,
@@ -99,7 +109,9 @@
     "VideoMessageId": 0,
     "FileName": "Content_Creators_NJM.rar",
     "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1079_Content_Creators_NJM.rar",
-    "VideoUrl": null
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
   },
   {
     "MessageId": 1085,
@@ -117,7 +129,9 @@
     "VideoMessageId": 0,
     "FileName": "Al_Jaradiah_Riyadh NJM.rar",
     "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1085_Al_Jaradiah_Riyadh_NJM.rar",
-    "VideoUrl": null
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
   },
   {
     "MessageId": 1096,
@@ -134,7 +148,9 @@
     "VideoMessageId": 0,
     "FileName": "Mustawdaeat KHwylD NJM.zip",
     "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1096_Mustawdaeat_KHwylD_NJM.zip",
-    "VideoUrl": null
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
   },
   {
     "MessageId": 1100,
@@ -150,7 +166,9 @@
     "VideoMessageId": 1099,
     "FileName": "drive_dayere NJM.zip",
     "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1100_drive_dayere_NJM.zip",
-    "VideoUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/video_1099.mp4"
+    "VideoUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/video_1099.mp4",
+    "InstallMode": "both",
+    "SetupCategory": ""
   },
   {
     "MessageId": 1104,
@@ -166,7 +184,9 @@
     "VideoMessageId": 0,
     "FileName": "NJM ماب حواري.zip",
     "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1104_NJM_._.zip",
-    "VideoUrl": null
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
   },
   {
     "MessageId": 1192,
@@ -181,7 +201,9 @@
     "VideoMessageId": 0,
     "FileName": "NJM ماب مطار بنبان.rar",
     "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1192_NJM_._._.rar",
-    "VideoUrl": null
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
   },
   {
     "MessageId": 1214,
@@ -199,7 +221,9 @@
     "VideoMessageId": 0,
     "FileName": "Al_Ghrub NJM.zip",
     "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1214_Al_Ghrub_NJM.zip",
-    "VideoUrl": null
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
   },
   {
     "MessageId": 1220,
@@ -217,7 +241,9 @@
     "VideoMessageId": 0,
     "FileName": "Binban NJM.zip",
     "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1220_Binban_NJM.zip",
-    "VideoUrl": null
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
   },
   {
     "MessageId": 1361,
@@ -235,7 +261,9 @@
     "VideoMessageId": 0,
     "FileName": "NJM v1 ماب توكسك.zip",
     "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1361_NJM_v1_._.zip",
-    "VideoUrl": null
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
   },
   {
     "MessageId": 1525,
@@ -253,7 +281,9 @@
     "VideoMessageId": 0,
     "FileName": "Al_Daw_Al_Khafit NJM.zip",
     "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1525_Al_Daw_Al_Khafit_NJM.zip",
-    "VideoUrl": null
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
   },
   {
     "MessageId": 1629,
@@ -271,7 +301,9 @@
     "VideoMessageId": 0,
     "FileName": "Toxic_crash_v1 NJM.zip",
     "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1629_Toxic_crash_v1_NJM.zip",
-    "VideoUrl": null
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
   },
   {
     "MessageId": 1635,
@@ -289,6 +321,8 @@
     "VideoMessageId": 0,
     "FileName": "Maps Riyadh NJM.zip",
     "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/mods-storage/1635_Maps_Riyadh_NJM.zip",
-    "VideoUrl": null
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
   }
 ]
