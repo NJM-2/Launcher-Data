@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "MessageId": 23,
+    "Name": "⌯ شوارع قطر ⌯",
+    "BrandId": 0,
+    "BrandName": "OTHER",
+    "FileInfo": "67.04 MB  •  MP4",
+    "ImagePath": "",
+    "ImagePaths": [],
+    "VideoMessageId": 0,
+    "FileName": "NJM.mp4",
+    "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/ac-maps/ac_23_NJM.mp4",
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
+  },
+  {
+    "MessageId": 24,
+    "Name": "ملف مجهول",
+    "BrandId": 0,
+    "BrandName": "OTHER",
+    "FileInfo": "901.06 MB  •  ZIP",
+    "ImagePath": "",
+    "ImagePaths": [],
+    "VideoMessageId": 0,
+    "FileName": "NJM شوارع قطر.zip",
+    "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/ac-maps/ac_24_NJM_._.zip",
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
+  }
+]
