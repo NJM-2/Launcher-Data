@@ -652,7 +652,11 @@ namespace NJMScraper
                     }
                     else if (msg.media is MessageMediaDocument docMedia && docMedia.document is Document document)
                     {
-                        bool isVideo = document.attributes.Any(a => a is DocumentAttributeVideo || a is DocumentAttributeAnimated);
+                        var docFileAttr = document.attributes.OfType<DocumentAttributeFilename>().FirstOrDefault();
+                        string docExt = Path.GetExtension(docFileAttr?.file_name ?? "").ToLowerInvariant();
+                        bool isVideo = document.attributes.Any(a => a is DocumentAttributeVideo || a is DocumentAttributeAnimated)
+                            || (!string.IsNullOrEmpty(document.mime_type) && document.mime_type.StartsWith("video/", StringComparison.OrdinalIgnoreCase))
+                            || docExt is ".mp4" or ".mov" or ".mkv" or ".webm" or ".avi" or ".m4v";
                         if (isVideo)
                         {
                             string photoFileName = $"thumb_{msg.id}.jpg";
