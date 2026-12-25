@@ -2956,5 +2956,39 @@
     "VideoUrl": null,
     "InstallMode": "both",
     "SetupCategory": ""
+  },
+  {
+    "MessageId": 1663,
+    "Name": "⌯ Land Cruiser 1998 - 2007 ⌯",
+    "BrandId": 1,
+    "BrandName": "TOYOTA",
+    "FileInfo": "680.29 MB  •  ZIP",
+    "ImagePath": "https://raw.githubusercontent.com/NJM-2/Launcher-Data/main/images_cars/thumb_1662.jpg",
+    "ImagePaths": [
+      "https://raw.githubusercontent.com/NJM-2/Launcher-Data/main/images_cars/thumb_1662.jpg"
+    ],
+    "VideoMessageId": 0,
+    "FileName": "Land Cruiser 1998 - 2007 NJM.zip",
+    "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/beamng-cars/1663_Land_Cruiser_1998_-_2007_NJM.zip",
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
+  },
+  {
+    "MessageId": 1666,
+    "Name": "⌯ Yukon 2007 - 2014 ⌯",
+    "BrandId": 4,
+    "BrandName": "GMC",
+    "FileInfo": "137.68 MB  •  ZIP",
+    "ImagePath": "https://raw.githubusercontent.com/NJM-2/Launcher-Data/main/images_cars/thumb_1665.jpg",
+    "ImagePaths": [
+      "https://raw.githubusercontent.com/NJM-2/Launcher-Data/main/images_cars/thumb_1665.jpg"
+    ],
+    "VideoMessageId": 0,
+    "FileName": "Yukon 2007 - 2014 NJM.zip",
+    "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/beamng-cars/1666_Yukon_2007_-_2014_NJM.zip",
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
   }
 ]
