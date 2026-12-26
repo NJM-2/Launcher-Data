@@ -2990,5 +2990,22 @@
     "VideoUrl": null,
     "InstallMode": "both",
     "SetupCategory": ""
+  },
+  {
+    "MessageId": 1669,
+    "Name": "⌯ Land Cruiser LC70 2002 - 2006 ⌯",
+    "BrandId": 1,
+    "BrandName": "TOYOTA",
+    "FileInfo": "683.52 MB  •  ZIP",
+    "ImagePath": "https://raw.githubusercontent.com/NJM-2/Launcher-Data/main/Games/BeamNG.drive/images_cars/thumb_1668.jpg",
+    "ImagePaths": [
+      "https://raw.githubusercontent.com/NJM-2/Launcher-Data/main/Games/BeamNG.drive/images_cars/thumb_1668.jpg"
+    ],
+    "VideoMessageId": 0,
+    "FileName": "Land Cruiser LC70 2002 - 2006 NJM.zip",
+    "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/beamng-cars/1669_Land_Cruiser_LC70_2002_-_2006_NJM.zip",
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
   }
 ]
