@@ -3007,5 +3007,22 @@
     "VideoUrl": null,
     "InstallMode": "both",
     "SetupCategory": ""
+  },
+  {
+    "MessageId": 1672,
+    "Name": "⌯ Marquis 2003-2011 ⌯",
+    "BrandId": 20,
+    "BrandName": "OTHER",
+    "FileInfo": "135.51 MB  •  ZIP",
+    "ImagePath": "https://raw.githubusercontent.com/NJM-2/Launcher-Data/main/images_cars/thumb_1671.jpg",
+    "ImagePaths": [
+      "https://raw.githubusercontent.com/NJM-2/Launcher-Data/main/images_cars/thumb_1671.jpg"
+    ],
+    "VideoMessageId": 0,
+    "FileName": "Marquis 2003-2011 NJM.zip",
+    "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/beamng-cars/1672_Marquis_2003-2011_NJM.zip",
+    "VideoUrl": null,
+    "InstallMode": "both",
+    "SetupCategory": ""
   }
 ]
