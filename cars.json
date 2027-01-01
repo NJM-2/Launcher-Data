@@ -3026,18 +3026,16 @@
     "SetupCategory": ""
   },
   {
-    "MessageId": 1675,
-    "Name": "⌯ GT Skyline c210 1979 ⌯",
-    "BrandId": 2,
-    "BrandName": "NISSAN",
-    "FileInfo": "243.13 MB  •  ZIP",
-    "ImagePath": "https://raw.githubusercontent.com/NJM-2/Launcher-Data/main/images_cars/thumb_1674.jpg",
-    "ImagePaths": [
-      "https://raw.githubusercontent.com/NJM-2/Launcher-Data/main/images_cars/thumb_1674.jpg"
-    ],
+    "MessageId": 1676,
+    "Name": "ملف مجهول",
+    "BrandId": 0,
+    "BrandName": "OTHER",
+    "FileInfo": "244.32 MB  •  ZIP",
+    "ImagePath": "",
+    "ImagePaths": [],
     "VideoMessageId": 0,
     "FileName": "GT Skyline c210 1979 NJM.zip",
-    "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/beamng-cars/1675_GT_Skyline_c210_1979_NJM.zip",
+    "DownloadUrl": "https://github.com/NJM-2/Launcher-Data/releases/download/beamng-cars/1676_GT_Skyline_c210_1979_NJM.zip",
     "VideoUrl": null,
     "InstallMode": "both",
     "SetupCategory": ""
